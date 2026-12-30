@@ -9,7 +9,7 @@ bayesian_lora==0.0.6
 bitsandbytes==0.44.1
 blessed==1.20.0
 boltons @ file:///home/conda/feedstock_root/build_artifacts/boltons_1711936407380/work
-Brotli @ file:///home/conda/feedstock_root/build_artifacts/brotli-split_1725267488082/work
+Brotli==1.2.1
 certifi @ file:///home/conda/feedstock_root/build_artifacts/certifi_1725278078093/work/certifi
 cffi @ file:///home/conda/feedstock_root/build_artifacts/cffi_1725560558132/work
 charset-normalizer @ file:///home/conda/feedstock_root/build_artifacts/charset-normalizer_1698833585322/work
@@ -19,7 +19,7 @@ conda @ file:///home/conda/feedstock_root/build_artifacts/conda_1727884725406/wo
 conda-libmamba-solver @ file:///home/conda/feedstock_root/build_artifacts/conda-libmamba-solver_1721292473987/work/src
 conda-package-handling @ file:///home/conda/feedstock_root/build_artifacts/conda-package-handling_1717678605937/work
 conda_package_streaming @ file:///home/conda/feedstock_root/build_artifacts/conda-package-streaming_1717678526951/work
-datasets==3.0.1
+datasets==3.5.1
 decorator==5.1.1
 dill==0.3.8
 distro @ file:///home/conda/feedstock_root/build_artifacts/distro_1704321475663/work
@@ -73,7 +73,7 @@ protobuf==5.28.2
 psutil==6.0.0
 ptyprocess==0.7.0
 pure_eval==0.2.3
-pyarrow==17.0.0
+pyarrow==26.0.1
 pycosat @ file:///home/conda/feedstock_root/build_artifacts/pycosat_1696355774225/work
 pycparser @ file:///home/conda/feedstock_root/build_artifacts/pycparser_1711811537435/work
 Pygments==2.18.0
