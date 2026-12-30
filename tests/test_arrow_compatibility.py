@@ -5,7 +5,9 @@ import unittest
 from pathlib import Path
 
 import brotli
+import fsspec
 import pyarrow as pa
+import pyarrow.parquet as pq
 from datasets import (
     Array2D,
     Dataset,
@@ -21,6 +23,7 @@ class ArrowCompatibilityTest(unittest.TestCase):
     def test_security_versions(self):
         self.assertGreaterEqual(Version(pa.__version__), Version("26.0.1"))
         self.assertGreaterEqual(Version(brotli.__version__), Version("1.2.1"))
+        self.assertGreaterEqual(Version(fsspec.__version__), Version("2026.6.0"))
 
     def test_dataset_roundtrip(self):
         # Nested multiple-choice data resembles the ARC/OpenBookQA inputs.
@@ -41,12 +44,19 @@ class ArrowCompatibilityTest(unittest.TestCase):
             path = Path(tmp)
             data.save_to_disk(str(path / "arrow"))
             self.assertEqual(load_from_disk(str(path / "arrow")).to_dict(), data.to_dict())
-            data.to_parquet(str(path / "data.parquet"), compression="brotli")
-            restored = load_dataset(
-                "parquet", data_files=str(path / "data.parquet"),
-                split="train", cache_dir=str(path / "cache"),
-            )
-            self.assertEqual(restored.to_dict(), data.to_dict())
+            data.to_parquet(str(path / "default.parquet"))
+            # Datasets 5 selects its own per-column compression. Exercise Brotli
+            # explicitly through PyArrow rather than passing a duplicate keyword.
+            pq.write_table(pa.Table.from_pylist(data.to_list()), path / "brotli.parquet",
+                           compression="brotli")
+            self.assertEqual(pq.ParquetFile(path / "brotli.parquet").metadata
+                             .row_group(0).column(0).compression, "BROTLI")
+            for filename in ("default.parquet", "brotli.parquet"):
+                restored = load_dataset(
+                    "parquet", data_files=str(path / filename),
+                    split="train", cache_dir=str(path / "cache"),
+                )
+                self.assertEqual(restored.to_dict(), data.to_dict())
 
     def test_array_extension_roundtrip(self):
         data = Dataset.from_dict(

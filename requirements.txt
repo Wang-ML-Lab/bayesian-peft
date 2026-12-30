@@ -19,7 +19,7 @@ conda @ file:///home/conda/feedstock_root/build_artifacts/conda_1727884725406/wo
 conda-libmamba-solver @ file:///home/conda/feedstock_root/build_artifacts/conda-libmamba-solver_1721292473987/work/src
 conda-package-handling @ file:///home/conda/feedstock_root/build_artifacts/conda-package-handling_1717678605937/work
 conda_package_streaming @ file:///home/conda/feedstock_root/build_artifacts/conda-package-streaming_1717678526951/work
-datasets==3.5.1
+datasets==5.0.1
 decorator==5.1.1
 dill==0.3.8
 distro @ file:///home/conda/feedstock_root/build_artifacts/distro_1704321475663/work
@@ -29,7 +29,7 @@ executing==2.1.0
 filelock @ file:///home/conda/feedstock_root/build_artifacts/filelock_1726613473834/work
 frozendict @ file:///home/conda/feedstock_root/build_artifacts/frozendict_1726948685308/work
 frozenlist==1.4.1
-fsspec==2024.6.1
+fsspec==2026.6.0
 gitdb==4.0.11
 GitPython==3.1.43
 gmpy2 @ file:///home/conda/feedstock_root/build_artifacts/gmpy2_1725379832114/work
