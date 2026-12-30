@@ -390,7 +390,7 @@ class WinograndeDataset(ClassificationDataset):
         few_shot: bool = False,
         max_seq_len: int = 512,
     ):
-        dset = load_dataset("winogrande", name, trust_remote_code=True)
+        dset = load_dataset("winogrande", name.value if isinstance(name, WinograndeSplit) else name)
         prompt = self.few_shot_preamble if few_shot else self.zero_shot_preamble
         super().__init__(
             dset,

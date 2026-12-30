@@ -25,12 +25,12 @@ To install the required conda environment, run:
 conda create --name <env> python=3.12
 conda activate <env>
 conda install pytorch torchvision torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia
-pip install transformers datasets==3.5.1 pyarrow==26.0.1 Brotli==1.2.1 evaluate accelerate bitsandbytes jaxtyping torchmetrics setproctitle peft wandb nltk scikit-learn
+pip install transformers datasets==5.0.1 fsspec==2026.6.0 pyarrow==26.0.1 Brotli==1.2.1 evaluate accelerate bitsandbytes jaxtyping torchmetrics setproctitle peft wandb nltk scikit-learn
 ```
 
-The data dependencies above address [CVE-2026-111497](https://github.com/advisories/GHSA-9v8h-qqgm-4m35), including the Brotli decoder bundled in PyArrow wheels. Datasets 3.5.1 includes the fix for array extension conversion with newer PyArrow. PyArrow 26.0.1 requires Python 3.11 or later; the CPU compatibility tests were run with Python 3.12.
+The data dependencies above address [CVE-2026-111497](https://github.com/advisories/GHSA-9v8h-qqgm-4m35), including the Brotli decoder bundled in PyArrow wheels. Datasets 5.0.1 retains compatibility with newer PyArrow and permits fsspec 2026.6.0, which addresses [CVE-2026-104851](https://github.com/advisories/GHSA-27vj-qcqg-25rc). Datasets 5 no longer supports Python dataset loading scripts; the WinoGrande loader uses the Hub-hosted data files. PyArrow 26.0.1 requires Python 3.11 or later; the CPU compatibility tests were run with Python 3.12.
 
-For an existing Python 3.11+ environment, install the same three pinned versions and run `python -m pip check`. To check local data operations without downloading models or datasets, run:
+For an existing Python 3.11+ environment, install the same four pinned versions and run `python -m pip check`. To check local data operations without downloading models or datasets, run:
 
 ```sh
 python -m unittest discover -s tests -v
