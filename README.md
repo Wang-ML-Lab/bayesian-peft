@@ -22,10 +22,21 @@ This repo contains the code for the following works:
 ## ⚙️ Installation
 To install the required conda environment, run:
 ```sh
-conda create --name <env>
+conda create --name <env> python=3.12
+conda activate <env>
 conda install pytorch torchvision torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia
-pip install transformers datasets evaluate accelerate bitsandbytes jaxtyping torchmetrics setproctitle peft wandb nltk scikit-learn
-```  
+pip install transformers datasets==3.5.1 pyarrow==26.0.1 Brotli==1.2.1 evaluate accelerate bitsandbytes jaxtyping torchmetrics setproctitle peft wandb nltk scikit-learn
+```
+
+The data dependencies above address [CVE-2026-111497](https://github.com/advisories/GHSA-9v8h-qqgm-4m35), including the Brotli decoder bundled in PyArrow wheels. Datasets 3.5.1 includes the fix for array extension conversion with newer PyArrow. PyArrow 26.0.1 requires Python 3.11 or later; the CPU compatibility tests were run with Python 3.12.
+
+For an existing Python 3.11+ environment, install the same three pinned versions and run `python -m pip check`. To check local data operations without downloading models or datasets, run:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The original dependency snapshot remains available in [the preceding revision](https://github.com/Wang-ML-Lab/bayesian-peft/tree/f88b49441d52ea842a40038fc826f4201770a6df) for historical reproducibility. That snapshot contains affected dependencies and should not be used to process untrusted data; the current requirements file also retains machine-specific Conda paths from that snapshot. Use the installation commands above for a fresh environment.
 
 ## 🚀 To Run the Code
 Before you run the code, there are a couple of settings you might want to modify: 
